@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Management System</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<aside class="sidebar"><div class="brand">◈ EMS</div><p class="side-caption">ระบบจัดการบุคลากร</p>
+<a class="nav" href="{{ url_for('index') }}">▦ ภาพรวมพนักงาน</a><a class="nav" href="{{ url_for('add_employee') }}">＋ เพิ่มพนักงาน</a>
+<div class="side-bottom">Employee Management<br>PostgreSQL 18 · Flask API</div></aside>
+<main class="main"><header><div><small>ระบบบริหารจัดการ</small><h2>Employee Management System</h2></div>
+<div class="admin">{{ current_user.full_name }}　● <form method="post" action="{{ url_for('logout') }}" style="display:inline"><button class="logout">ออกจากระบบ</button></form></div></header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}<footer>Employee Management System · PostgreSQL 18 · REST API</footer></main></body></html>

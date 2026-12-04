@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base_url}}/api/employees?q=IT"
+method: GET
+queryParams:
+  q: IT
+order: 5000

@@ -1,0 +1,7 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เข้าสู่ระบบ | EMS</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="login-page"><div class="login-card"><div class="login-logo">◈ EMS</div><h1>เข้าสู่ระบบ</h1><p>Employee Management System</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+<form method="post"><label>ชื่อผู้ใช้<input name="username" autocomplete="username" required autofocus placeholder="เช่น admin"></label>
+<label>รหัสผ่าน<input type="password" name="password" autocomplete="current-password" required placeholder="เช่น Admin1234!"></label>
+<button class="btn login-btn" type="submit">เข้าสู่ระบบ</button></form><small class="login-note">สำหรับผู้ดูแลระบบและผู้ได้รับอนุญาต</small></div></body></html>

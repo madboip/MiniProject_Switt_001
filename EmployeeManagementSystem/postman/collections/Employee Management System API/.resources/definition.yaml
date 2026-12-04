@@ -1,0 +1,11 @@
+$kind: collection
+description: ทดสอบ Login และ REST API สำหรับระบบจัดการข้อมูลพนักงาน
+variables:
+  base_url: http://127.0.0.1:5000
+  token: ""
+auth:
+  - id: dd5390b7-e2bd-44ca-80b2-b6e840634dd3
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{base_url}}/api/employees/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "employee_code": "EMP001",
+      "first_name": "สมชาย",
+      "last_name": "ใจดี",
+      "email": "somchai.updated@example.com",
+      "phone": "0812345678",
+      "department": "IT",
+      "position": "Senior Developer",
+      "salary": 40000,
+      "start_date": "2024-01-15",
+      "status": "ทำงาน"
+    }
+order: 8000

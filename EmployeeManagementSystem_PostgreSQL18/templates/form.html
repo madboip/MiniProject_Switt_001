@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="welcome">
+  <div>
+    <h1>{{ 'แก้ไขข้อมูลพนักงาน' if employee else 'เพิ่มพนักงานใหม่' }}</h1>
+    <p>กรอกข้อมูลพื้นฐานของพนักงาน</p>
+  </div>
+  <a class="btn secondary" href="{{ url_for('index') }}">← กลับหน้ารายชื่อ</a>
+</div>
+<section class="panel form-panel">
+  <form method="post">
+    <div class="form-grid">
+      <label>รหัสพนักงาน <em>*</em>
+        <input type="text" name="employee_code" value="{{ employee.employee_code if employee else '' }}" required>
+      </label>
+      <label>ชื่อ <em>*</em>
+        <input type="text" name="first_name" value="{{ employee.first_name if employee else '' }}" required>
+      </label>
+      <label>นามสกุล <em>*</em>
+        <input type="text" name="last_name" value="{{ employee.last_name if employee else '' }}" required>
+      </label>
+      <label>อีเมล
+        <input type="email" name="email" value="{{ employee.email if employee and employee.email else '' }}">
+      </label>
+      <label>เบอร์โทรศัพท์
+        <input type="text" name="phone" value="{{ employee.phone if employee and employee.phone else '' }}">
+      </label>
+      <label>แผนก <em>*</em>
+        <select name="department" required>
+          <option value="">-- เลือกแผนก --</option>
+          {% set current_department = employee.department if employee else '' %}
+          {% if current_department and current_department not in department_options %}
+            <option value="{{ current_department }}" selected>{{ current_department }}</option>
+          {% endif %}
+          {% for option in department_options %}
+            <option value="{{ option }}" {% if current_department == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>ตำแหน่ง <em>*</em>
+        <select name="position" required>
+          <option value="">-- เลือกตำแหน่ง --</option>
+          {% set current_position = employee.position if employee else '' %}
+          {% if current_position and current_position not in position_options %}
+            <option value="{{ current_position }}" selected>{{ current_position }}</option>
+          {% endif %}
+          {% for option in position_options %}
+            <option value="{{ option }}" {% if current_position == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>เงินเดือน (บาท)
+        <input type="number" name="salary" min="0" step="0.01" value="{{ employee.salary if employee else '30000' }}">
+      </label>
+      <label>วันที่เริ่มงาน
+        <input type="date" name="start_date" value="{{ employee.start_date.isoformat() if employee and employee.start_date else '' }}">
+      </label>
+      <label>สถานะ
+        <select name="status">
+          {% for status in ['ทำงาน', 'ลาพักงาน', 'ลาออก'] %}
+            <option value="{{ status }}" {% if (employee and employee.status == status) or (not employee and status == 'ทำงาน') %}selected{% endif %}>{{ status }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="form-actions">
+      <a class="btn secondary" href="{{ url_for('index') }}">ยกเลิก</a>
+      <button class="btn" type="submit">บันทึกข้อมูล</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

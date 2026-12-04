@@ -1,0 +1,12 @@
+Employee Management System API
+Base URL: http://127.0.0.1:5000
+
+GET    /api/health
+POST   /api/auth/login
+GET    /api/auth/me                 [Bearer Token]
+GET    /api/employees               [Bearer Token]
+GET    /api/employees?q=IT          [Bearer Token]
+GET    /api/employees/<id>          [Bearer Token]
+POST   /api/employees               [Bearer Token]
+PUT    /api/employees/<id>          [Bearer Token]
+DELETE /api/employees/<id>          [Bearer Token]

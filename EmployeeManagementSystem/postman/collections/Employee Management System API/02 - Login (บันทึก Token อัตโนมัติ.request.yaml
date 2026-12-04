@@ -1,0 +1,23 @@
+$kind: http-request
+name: 02 - Login (บันทึก Token อัตโนมัติ)
+url: "{{base_url}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "admin",
+      "password": "Admin1234!"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200) {
+        const body = pm.response.json();
+        pm.collectionVariables.set('token', body.access_token);
+        pm.test('Login successful and token saved', function () { pm.expect(body.success).to.eql(true); });
+      }
+    language: text/javascript
+order: 2000

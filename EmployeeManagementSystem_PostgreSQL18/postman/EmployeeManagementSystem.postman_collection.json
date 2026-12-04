@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "Employee Management System API",
+    "description": "ทดสอบ Login และ REST API สำหรับระบบจัดการข้อมูลพนักงาน",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/health"
+      }
+    },
+    {
+      "name": "02 - Login (บันทึก Token อัตโนมัติ)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "  const body = pm.response.json();",
+              "  pm.collectionVariables.set('token', body.access_token);",
+              "  pm.test('Login successful and token saved', function () { pm.expect(body.success).to.eql(true); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin1234!\"\n}"
+        },
+        "url": "{{base_url}}/api/auth/login"
+      }
+    },
+    {
+      "name": "03 - Current User",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/auth/me"
+      }
+    },
+    {
+      "name": "04 - List Employees",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/employees"
+      }
+    },
+    {
+      "name": "05 - Search Employees",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/employees?q=IT"
+      }
+    },
+    {
+      "name": "06 - Get Employee ID 1",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/employees/1"
+      }
+    },
+    {
+      "name": "07 - Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_code\": \"EMP100\",\n  \"first_name\": \"ทดสอบ\",\n  \"last_name\": \"ระบบ\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"0890000000\",\n  \"department\": \"IT\",\n  \"position\": \"Tester\",\n  \"salary\": 25000,\n  \"start_date\": \"2025-01-15\",\n  \"status\": \"ทำงาน\"\n}"
+        },
+        "url": "{{base_url}}/api/employees"
+      }
+    },
+    {
+      "name": "08 - Update Employee ID 1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_code\": \"EMP001\",\n  \"first_name\": \"สมชาย\",\n  \"last_name\": \"ใจดี\",\n  \"email\": \"somchai.updated@example.com\",\n  \"phone\": \"0812345678\",\n  \"department\": \"IT\",\n  \"position\": \"Senior Developer\",\n  \"salary\": 40000,\n  \"start_date\": \"2024-01-15\",\n  \"status\": \"ทำงาน\"\n}"
+        },
+        "url": "{{base_url}}/api/employees/1"
+      }
+    },
+    {
+      "name": "09 - Delete Employee ID 1",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/employees/1"
+      }
+    }
+  ]
+}
